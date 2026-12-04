@@ -28,22 +28,32 @@ np.set_printoptions(precision=2, suppress=True, linewidth=100)
 #####################
 # EQUILIBRIUM CHECK #
 #####################
-def compute_w(
-    c, ddc, dL=array([0.0, 0.0, 0.0]), m=54.0, g_vec=array([0.0, 0.0, -9.81])
-):
+def compute_w(c, ddc, dL=None, m=54.0, g_vec=None):
+    if dL is None:
+        dL = array([0.0, 0.0, 0.0])
+    if g_vec is None:
+        g_vec = array([0.0, 0.0, -9.81])
     w1 = m * (ddc - g_vec)
     return array(w1.tolist() + (X(c, w1) + dL).tolist())
 
 
 def is_stable(
     H,
-    c=array([0.0, 0.0, 0.0]),
-    ddc=array([0.0, 0.0, 0.0]),
-    dL=array([0.0, 0.0, 0.0]),
+    c=None,
+    ddc=None,
+    dL=None,
     m=54.0,
-    g_vec=array([0.0, 0.0, -9.81]),
+    g_vec=None,
     robustness=0.0,
 ):
+    if c is None:
+        c = array([0.0, 0.0, 0.0])
+    if ddc is None:
+        ddc = array([0.0, 0.0, 0.0])
+    if dL is None:
+        dL = array([0.0, 0.0, 0.0])
+    if g_vec is None:
+        g_vec = array([0.0, 0.0, -9.81])
     w = compute_w(c, ddc, dL, m, g_vec)
     res = np.max(H.dot(w))
     if res > -robustness:
@@ -125,8 +135,6 @@ def test_continuous_cpp_vs_continuous_py(N_CONTACTS=2, solver="qpoases", verb=0)
     RPY_LOWER_BOUNDS = [-2 * gamma, -2 * gamma, -pi]
     RPY_UPPER_BOUNDS = [+2 * gamma, +2 * gamma, +pi]
     MIN_CONTACT_DISTANCE = 0.3
-    global mass
-    global g_vector
     X_MARG = 0.07
     Y_MARG = 0.07
 
@@ -295,8 +303,6 @@ if __name__ == "__main__":
         from pinocchio_inv_dyn.multi_contact.utils import compute_support_polygon
 
         # (H,h) = compute_GIWC(p, N, mu);
-        global mass
-        global g_vector
         (_B_sp, _b_sp) = compute_support_polygon(
             H, h, mass, g_vector, eliminate_redundancies=False
         )
@@ -348,7 +354,6 @@ if __name__ == "__main__":
         # plt.show();
 
     def plot_win_curve(n=-1, num_pts=20):
-        global curves_when_i_win
         if n > len(curves_when_i_win) - 1 or n < 0:
             print("n bigger than num curves or equal to -1, plotting last curve")
             n = len(curves_when_i_win) - 1
@@ -424,7 +429,6 @@ if __name__ == "__main__":
         # plt.show()
 
     def plot_n_win_curves(n=-1, num_pts=50):
-        global curves_when_i_win
         if n > len(curves_when_i_win) - 1 or n < 0:
             print("n bigger than num curves or equal to -1, plotting last curve")
             n = len(curves_when_i_win) - 1

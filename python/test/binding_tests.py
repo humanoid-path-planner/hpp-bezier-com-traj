@@ -79,12 +79,12 @@ Id = array([[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]])
 
 excep = False
 try:
-    cData.Kin_
+    _ = cData.Kin_
 except RuntimeError:
     excep = True
 assert excep, "[ERROR] No kin assigned should have raised exception"
 cData.setKinematicConstraints(Id, array([0.0, 0.0, 1.0]))
-cData.Kin_
+_ = cData.Kin_
 
 excep = False
 try:
@@ -95,12 +95,12 @@ assert excep, "[ERROR] Miss matching matrix and vector should raise an error"
 
 excep = False
 try:
-    cData.Ang_
+    _ = cData.Ang_
 except RuntimeError:
     excep = True
 assert excep, "[ERROR] No Ang_ assigned should have raised exception"
 cData.setAngularConstraints(Id, array([0.0, 0.0, 1.0]))
-cData.Ang_
+_ = cData.Ang_
 
 excep = False
 try:
